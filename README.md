@@ -420,7 +420,7 @@ npx serve .
 
 ## 👨‍💻 Author
 
-**Student Name:** [Your Name]
+**Student Name:** [Shir Ajay]
 **Course:** BCA 4th Semester
 **Subject:** Advanced Web Development
 **Year:** 2024
