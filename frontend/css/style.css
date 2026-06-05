@@ -1,0 +1,383 @@
+/* StudyShare - Custom Styles */
+/* This CSS file contains custom styles that complement Bootstrap 5 */
+
+/* ============ GLOBAL STYLES ============ */
+
+:root {
+  --primary-color: #4a6cf7;
+  --secondary-color: #6c757d;
+  --success-color: #28a745;
+  --danger-color: #dc3545;
+  --warning-color: #ffc107;
+  --info-color: #17a2b8;
+  --dark-color: #1a1a2e;
+  --light-color: #f8f9fa;
+  --card-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f7fa;
+  min-height: 100vh;
+}
+
+/* ============ NAVBAR STYLES ============ */
+
+.navbar-brand {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--primary-color) !important;
+}
+
+.navbar-brand i {
+  color: var(--primary-color);
+}
+
+/* ============ HERO SECTION ============ */
+
+.hero-section {
+  background: linear-gradient(135deg, var(--primary-color) 0%, #6a11cb 100%);
+  color: white;
+  padding: 80px 0;
+  text-align: center;
+}
+
+.hero-section h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.hero-section p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  max-width: 600px;
+  margin: 0 auto 30px;
+}
+
+/* ============ CARD STYLES ============ */
+
+.note-card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  margin-bottom: 20px;
+}
+
+.note-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.note-card .card-body {
+  padding: 20px;
+}
+
+.note-card .card-title {
+  font-weight: 600;
+  color: var(--dark-color);
+  margin-bottom: 10px;
+}
+
+.note-card .badge {
+  font-size: 0.75rem;
+  padding: 5px 10px;
+}
+
+/* ============ STAT CARD STYLES ============ */
+
+.stat-card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  padding: 20px;
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+}
+
+.stat-card .stat-icon {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.stat-card .stat-number {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.stat-card .stat-label {
+  font-size: 0.9rem;
+  color: var(--secondary-color);
+}
+
+/* ============ FORM STYLES ============ */
+
+.auth-container {
+  max-width: 450px;
+  margin: 60px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+}
+
+.auth-container h2 {
+  text-align: center;
+  font-weight: 700;
+  color: var(--dark-color);
+  margin-bottom: 30px;
+}
+
+.form-control:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.2rem rgba(74, 108, 247, 0.25);
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  padding: 10px 20px;
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background-color: #3a5bd9;
+  border-color: #3a5bd9;
+}
+
+/* ============ PROFILE STYLES ============ */
+
+.profile-container {
+  max-width: 600px;
+  margin: 40px auto;
+}
+
+.profile-header {
+  background: linear-gradient(135deg, var(--primary-color) 0%, #6a11cb 100%);
+  color: white;
+  padding: 30px;
+  border-radius: 12px 12px 0 0;
+  text-align: center;
+}
+
+.profile-body {
+  background: white;
+  padding: 30px;
+  border-radius: 0 0 12px 12px;
+  box-shadow: var(--card-shadow);
+}
+
+/* ============ SEARCH BAR ============ */
+
+.search-bar {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  margin-bottom: 30px;
+}
+
+/* ============ PAGINATION ============ */
+
+.pagination .page-link {
+  color: var(--primary-color);
+  border-radius: 8px;
+  margin: 0 3px;
+}
+
+.pagination .page-item.active .page-link {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+/* ============ UPLOAD FORM ============ */
+
+.upload-container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+}
+
+.file-upload-area {
+  border: 2px dashed var(--primary-color);
+  border-radius: 12px;
+  padding: 30px;
+  text-align: center;
+  margin-bottom: 20px;
+  background: #f0f4ff;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.file-upload-area:hover {
+  background: #e0e8ff;
+}
+
+.file-upload-area i {
+  font-size: 3rem;
+  color: var(--primary-color);
+}
+
+/* ============ ADMIN DASHBOARD ============ */
+
+.dashboard-container {
+  margin: 30px 0;
+}
+
+.admin-table {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+}
+
+.admin-table thead {
+  background: var(--primary-color);
+  color: white;
+}
+
+.admin-table th {
+  font-weight: 600;
+  padding: 12px;
+}
+
+.admin-table td {
+  padding: 12px;
+  vertical-align: middle;
+}
+
+/* ============ FOOTER ============ */
+
+.footer {
+  background: var(--dark-color);
+  color: white;
+  padding: 30px 0;
+  text-align: center;
+  margin-top: 50px;
+}
+
+.footer a {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+/* ============ ALERT / TOAST ============ */
+
+.custom-toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  min-width: 300px;
+}
+
+/* ============ DARK MODE ============ */
+
+body.dark-mode {
+  background-color: #1a1a2e;
+  color: #e0e0e0;
+}
+
+body.dark-mode .navbar {
+  background-color: #16213e !important;
+  border-bottom: 1px solid #0f3460;
+}
+
+body.dark-mode .card {
+  background-color: #16213e;
+  color: #e0e0e0;
+  border-color: #0f3460;
+}
+
+body.dark-mode .auth-container,
+body.dark-mode .upload-container,
+body.dark-mode .search-bar {
+  background-color: #16213e;
+  color: #e0e0e0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .form-control {
+  background-color: #0f3460;
+  color: #e0e0e0;
+  border-color: #533483;
+}
+
+body.dark-mode .table {
+  color: #e0e0e0;
+  border-color: #0f3460;
+}
+
+body.dark-mode .bg-white {
+  background-color: #16213e !important;
+}
+
+body.dark-mode .text-dark {
+  color: #e0e0e0 !important;
+}
+
+body.dark-mode .modal-content {
+  background-color: #16213e;
+  color: #e0e0e0;
+}
+
+/* ============ RESPONSIVE ============ */
+
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 40px 0;
+  }
+
+  .hero-section h1 {
+    font-size: 1.8rem;
+  }
+
+  .auth-container {
+    margin: 30px 15px;
+    padding: 20px;
+  }
+
+  .stat-card .stat-number {
+    font-size: 1.5rem;
+  }
+}
+
+/* ============ MISC ============ */
+
+.text-primary-custom {
+  color: var(--primary-color);
+}
+
+.bg-primary-custom {
+  background-color: var(--primary-color);
+}
+
+.spinner-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.approved-badge {
+  background-color: var(--success-color);
+}
+
+.pending-badge {
+  background-color: var(--warning-color);
+  color: #333;
+}

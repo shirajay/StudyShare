@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyShare - Browse Notes</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="../index.html">
+        <i class="bi bi-book-half"></i> StudyShare
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="../index.html"><i class="bi bi-house"></i> Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="notes.html"><i class="bi bi-journal-text"></i> Notes</a>
+          </li>
+          <li class="nav-item" id="nav-upload" style="display:none;">
+            <a class="nav-link" href="upload.html"><i class="bi bi-cloud-upload"></i> Upload</a>
+          </li>
+          <li class="nav-item" id="nav-admin" style="display:none;">
+            <a class="nav-link" href="admin.html"><i class="bi bi-shield-lock"></i> Admin</a>
+          </li>
+        </ul>
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item" id="nav-dark-mode">
+            <a class="nav-link" href="#"><i id="dark-mode-icon" class="bi bi-moon-fill"></i> Dark Mode</a>
+          </li>
+          <li class="nav-item" id="nav-login">
+            <a class="nav-link" href="login.html"><i class="bi bi-box-arrow-in-right"></i> Login</a>
+          </li>
+          <li class="nav-item" id="nav-register">
+            <a class="nav-link" href="register.html"><i class="bi bi-person-plus"></i> Register</a>
+          </li>
+          <li class="nav-item" id="nav-profile" style="display:none;">
+            <a class="nav-link" href="profile.html"><i class="bi bi-person-circle"></i> Profile</a>
+          </li>
+          <li class="nav-item" id="nav-logout" style="display:none;">
+            <a class="nav-link" href="#"><i class="bi bi-box-arrow-right"></i> Logout</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <div class="container py-4">
+
+    <!-- Search and Filter Bar -->
+    <div class="search-bar">
+      <div class="row g-3 align-items-center">
+        <div class="col-md-5">
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input type="text" class="form-control" id="search-input" placeholder="Search notes by title, subject...">
+            <button class="btn btn-primary" id="search-btn">Search</button>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <select class="form-select" id="subject-filter" title="Filter by subject">
+            <option value="">All Subjects</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Physics">Physics</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="English">English</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Economics">Economics</option>
+            <option value="Management">Management</option>
+            <option value="Statistics">Statistics</option>
+            <option value="Electronics">Electronics</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <select class="form-select" id="category-filter" title="Filter by category">
+            <option value="">All Categories</option>
+            <option value="Lecture Notes">Lecture Notes</option>
+            <option value="Assignment">Assignment</option>
+            <option value="Lab Manual">Lab Manual</option>
+            <option value="Question Paper">Question Paper</option>
+            <option value="Reference Book">Reference Book</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="col-md-1">
+          <button class="btn btn-outline-secondary w-100" id="clear-filter-btn" title="Clear filters">
+            <i class="bi bi-x-circle"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notes Container -->
+    <h4 id="notes-heading">All Notes</h4>
+    <div class="row" id="notes-container">
+      <!-- Notes will be loaded dynamically -->
+      <div class="col-12 text-center text-muted py-4">
+        <i class="bi bi-journal-x" style="font-size:2rem;"></i>
+        <p>Loading notes...</p>
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    <nav id="pagination-container" class="mt-4">
+      <ul class="pagination justify-content-center" id="pagination">
+        <!-- Pagination will be generated dynamically -->
+      </ul>
+    </nav>
+
+  </div>
+
+  <!-- ============ NOTE DETAIL MODAL ============ -->
+  <div class="modal fade" id="noteDetailModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modal-note-title">Note Title</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="modal-note-body">
+          <!-- Note details will be loaded here -->
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary" id="modal-download-btn">
+            <i class="bi bi-download"></i> Download Note
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <p class="mb-0">&copy; 2024 StudyShare - Student Notes Sharing Platform</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Common JS -->
+  <script src="../js/common.js"></script>
+  <!-- Notes JS -->
+  <script src="../js/notes.js"></script>
+
+</body>
+</html>

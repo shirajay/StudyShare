@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyShare - Student Notes Sharing Platform</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="bi bi-book-half"></i> StudyShare
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html"><i class="bi bi-house"></i> Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="pages/notes.html"><i class="bi bi-journal-text"></i> Notes</a>
+          </li>
+          <li class="nav-item" id="nav-upload" style="display:none;">
+            <a class="nav-link" href="pages/upload.html"><i class="bi bi-cloud-upload"></i> Upload</a>
+          </li>
+          <li class="nav-item" id="nav-admin" style="display:none;">
+            <a class="nav-link" href="pages/admin.html"><i class="bi bi-shield-lock"></i> Admin</a>
+          </li>
+        </ul>
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item" id="nav-dark-mode">
+            <a class="nav-link" href="#"><i id="dark-mode-icon" class="bi bi-moon-fill"></i> Dark Mode</a>
+          </li>
+          <li class="nav-item" id="nav-login">
+            <a class="nav-link" href="pages/login.html"><i class="bi bi-box-arrow-in-right"></i> Login</a>
+          </li>
+          <li class="nav-item" id="nav-register">
+            <a class="nav-link" href="pages/register.html"><i class="bi bi-person-plus"></i> Register</a>
+          </li>
+          <li class="nav-item" id="nav-profile" style="display:none;">
+            <a class="nav-link" href="pages/profile.html"><i class="bi bi-person-circle"></i> Profile</a>
+          </li>
+          <li class="nav-item" id="nav-logout" style="display:none;">
+            <a class="nav-link" href="#"><i class="bi bi-box-arrow-right"></i> Logout</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ HERO SECTION ============ -->
+  <section class="hero-section">
+    <div class="container">
+      <h1><i class="bi bi-book-half"></i> StudyShare</h1>
+      <p>Share your study notes with fellow students. Upload, search, and download PDF notes for all subjects. Learn together, grow together!</p>
+      <div class="d-flex justify-content-center gap-3">
+        <a href="pages/notes.html" class="btn btn-light btn-lg">
+          <i class="bi bi-search"></i> Browse Notes
+        </a>
+        <a href="pages/register.html" class="btn btn-outline-light btn-lg">
+          <i class="bi bi-person-plus"></i> Join Now
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES SECTION ============ -->
+  <section class="container py-5">
+    <h2 class="text-center mb-4">Why StudyShare?</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="bi bi-cloud-upload text-primary"></i></div>
+          <h5>Upload Notes</h5>
+          <p class="text-muted">Share your PDF notes with the community. Help others learn from your hard work.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="bi bi-search text-success"></i></div>
+          <h5>Search & Filter</h5>
+          <p class="text-muted">Find notes by subject, category, or keyword. Filter exactly what you need.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="bi bi-download text-info"></i></div>
+          <h5>Download Free</h5>
+          <p class="text-muted">Download any approved note for free. Track your download history anytime.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RECENT NOTES SECTION ============ -->
+  <section class="container py-4">
+    <h3 class="mb-3"><i class="bi bi-clock-history"></i> Recently Uploaded Notes</h3>
+    <div class="row" id="recent-notes-container">
+      <!-- Recent notes will be loaded dynamically -->
+      <div class="col-12 text-center text-muted py-4">
+        <i class="bi bi-journal-x" style="font-size:2rem;"></i>
+        <p>Loading recent notes...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TOP DOWNLOADS SECTION ============ -->
+  <section class="container py-4">
+    <h3 class="mb-3"><i class="bi bi-trophy"></i> Top Downloaded Notes</h3>
+    <div class="row" id="top-notes-container">
+      <!-- Top downloaded notes will be loaded dynamically -->
+      <div class="col-12 text-center text-muted py-4">
+        <i class="bi bi-journal-x" style="font-size:2rem;"></i>
+        <p>Loading top notes...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <p class="mb-0">&copy; 2024 StudyShare - Student Notes Sharing Platform</p>
+      <p class="mb-0 mt-1">
+        <small>Built with Node.js, Express, MongoDB | BCA 4th Semester Project</small>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Common JS -->
+  <script src="js/common.js"></script>
+  <!-- Home page specific JS -->
+  <script>
+    // Load recent notes and top downloaded notes on page load
+    document.addEventListener('DOMContentLoaded', async function() {
+      try {
+        // Fetch recently uploaded notes
+        const recentResult = await apiRequest('/notes/recent');
+        const recentContainer = document.getElementById('recent-notes-container');
+
+        if (recentResult.success && recentResult.data.length > 0) {
+          recentContainer.innerHTML = recentResult.data.map(note => `
+            <div class="col-md-6 col-lg-4">
+              <div class="card note-card">
+                <div class="card-body">
+                  <h5 class="card-title">${note.title}</h5>
+                  <p class="card-text text-muted small">${note.description.substring(0, 80)}...</p>
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="badge bg-primary">${note.subject}</span>
+                    <span class="badge bg-secondary">${note.category}</span>
+                  </div>
+                  <div class="mt-2 d-flex justify-content-between align-items-center">
+                    <small class="text-muted">By ${note.uploadedBy ? note.uploadedBy.name : 'Unknown'}</small>
+                    <small class="text-muted"><i class="bi bi-download"></i> ${note.downloadCount}</small>
+                  </div>
+                  <a href="pages/notes.html" class="btn btn-sm btn-primary mt-2 w-100">View Details</a>
+                </div>
+              </div>
+            </div>
+          `).join('');
+        } else {
+          recentContainer.innerHTML = `
+            <div class="col-12 text-center text-muted py-4">
+              <i class="bi bi-journal-x" style="font-size:2rem;"></i>
+              <p>No notes available yet. Be the first to upload!</p>
+            </div>
+          `;
+        }
+
+        // Fetch top downloaded notes
+        const topResult = await apiRequest('/notes/top-downloads');
+        const topContainer = document.getElementById('top-notes-container');
+
+        if (topResult.success && topResult.data.length > 0) {
+          topContainer.innerHTML = topResult.data.map(note => `
+            <div class="col-md-6 col-lg-4">
+              <div class="card note-card">
+                <div class="card-body">
+                  <h5 class="card-title">${note.title}</h5>
+                  <p class="card-text text-muted small">${note.description.substring(0, 80)}...</p>
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="badge bg-primary">${note.subject}</span>
+                    <span class="badge bg-success"><i class="bi bi-download"></i> ${note.downloadCount} downloads</span>
+                  </div>
+                  <div class="mt-2">
+                    <small class="text-muted">By ${note.uploadedBy ? note.uploadedBy.name : 'Unknown'}</small>
+                  </div>
+                  <a href="pages/notes.html" class="btn btn-sm btn-primary mt-2 w-100">View Details</a>
+                </div>
+              </div>
+            </div>
+          `).join('');
+        } else {
+          topContainer.innerHTML = `
+            <div class="col-12 text-center text-muted py-4">
+              <i class="bi bi-journal-x" style="font-size:2rem;"></i>
+              <p>No downloads yet. Start sharing notes!</p>
+            </div>
+          `;
+        }
+      } catch (error) {
+        // Show error message in both containers
+        document.getElementById('recent-notes-container').innerHTML = `
+          <div class="col-12 text-center text-danger py-4">
+            <i class="bi bi-exclamation-circle" style="font-size:2rem;"></i>
+            <p>Could not load notes. Make sure the server is running.</p>
+          </div>
+        `;
+        document.getElementById('top-notes-container').innerHTML = `
+          <div class="col-12 text-center text-danger py-4">
+            <i class="bi bi-exclamation-circle" style="font-size:2rem;"></i>
+            <p>Could not load notes. Make sure the server is running.</p>
+          </div>
+        `;
+      }
+    });
+  </script>
+
+</body>
+</html>
